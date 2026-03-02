@@ -1,0 +1,70 @@
+Proram:
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+public class collectionDemo {
+    public static void main(String[] args) {
+        //collections:list-->Araylist
+        ArrayList<String>shoppingCart=new ArrayList<>();
+        System.out.println("Shopping Cart"+shoppingCart);
+        shoppingCart.add("Jeans");
+        shoppingCart.add("Shirt");
+        shoppingCart.add("Jacket");
+        shoppingCart.add("T-Shirt");
+        //get
+        System.out.println(shoppingCart.get(2));
+        //set method for update
+        shoppingCart.set(1,"Black Shirt");
+        System.out.println("Shopping Cart:"+shoppingCart);
+        //delete
+        shoppingCart.remove(3);
+        System.out.println("Shopping Cart:"+shoppingCart);
+        //contains
+        System.out.println(shoppingCart.contains("T-Shirt"));
+        //isEmpty
+        System.out.println(shoppingCart.isEmpty());
+        ArrayList<Integer> numbers=new ArrayList<>();
+        numbers.add(21);
+        numbers.add(41);
+        numbers.add(1);
+        numbers.add(9);
+        Collections.sort(numbers);
+        System.out.println("Sorted numbers: "+numbers);
+        ArrayList<String> fruits=new ArrayList<>();
+        fruits.add("Apple");
+        fruits.add("Banana");
+        fruits.add("Mango");
+        fruits.add("PineApple");
+        Collections.sort(fruits);
+        System.out.println("Sorted fruits: "+fruits);
+        int indexOfBanana=Collections.binarySearch(fruits, "Banana");
+        System.out.println(indexOfBanana);
+        Iterator<String> fruitIterator=fruits.iterator();
+        while(fruitIterator.hasNext()){
+            String fruit=fruitIterator.next();
+            System.out.println("Fruit: "+fruit);
+            if(fruit.equals("Banana")){
+                fruitIterator.remove();
+            }
+        }
+        System.out.println("Fruit iterator ");
+    }
+}
+
+
+Output:
+Shopping Cart[]
+Jacket
+Shopping Cart:[Jeans, Black Shirt, Jacket, T-Shirt]
+Shopping Cart:[Jeans, Black Shirt, Jacket]
+false
+false
+Sorted numbers: [1, 9, 21, 41]
+Sorted fruits: [Apple, Banana, Mango, PineApple]
+1
+Fruit: Apple
+Fruit: Banana
+Fruit: Mango
+Fruit: PineApple
+Fruit iterator
+
